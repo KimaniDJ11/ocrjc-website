@@ -1,0 +1,114 @@
+---
+import "../styles/global.css";
+import { SITE } from "../data/site";
+import { path } from "../lib/path";
+import { PROGRAMS } from "../data/programs";
+import { Phone, MapPin, Heart, Menu, X, ChevronDown, CreditCard, CarFront, Mail } from "@lucide/astro";
+
+interface Props { title: string; description?: string }
+const { title, description = SITE.mission } = Astro.props;
+const groups = [
+  { title: "Programs", links: [
+    ["All programs", "/programs"],
+    ...PROGRAMS.map(p => [p.shortTitle, `/programs/${p.slug}`]),
+  ] },
+  { title: "About us", links: [["Mission & history", "/about"], ["Our team & board", "/team"], ["News & updates", "/news"]] },
+  { title: "Get involved", links: [["Volunteer", "/volunteer"], ["Donate & wish list", "/give"], ["Employment", "/news#employment"], ["Newsletter signup", SITE.links.newsletter]] },
+];
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const current = Astro.url.pathname.slice(base.length).replace(/\/$/, "") || "/";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | {SITE.name}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta name="theme-color" content="#11494a" />
+    <meta name="referrer" content="no-referrer" />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <div class="utility" role="navigation" aria-label="Office, registration and payments">
+      <div class="wrap">
+        <a href={SITE.phoneHref}><Phone size={15}/>{SITE.phone}</a>
+        <a class="address" href={path("/contact")}><MapPin size={16}/>Chelsea, VT</a>
+        <a class="driver" href={path("/programs/safe-driver")}><CarFront size={18}/>Safe Driver<span> sign-up</span></a>
+        <a href={path("/pay-a-fee")}><CreditCard size={17}/>Pay a fee</a>
+      </div>
+    </div>
+    <header class="mast">
+      <div class="wrap">
+        <a class="brand" href={path("/")}><img src={path("/images/logo.jpg")} width="952" height="268" alt={SITE.name + " home"} /></a>
+        <button class="toggle" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
+          <Menu/><X/>
+        </button>
+        <nav id="navigation" aria-label="Main">
+          {groups.map(({ title, links }) => (
+            <details name="main-nav">
+              <summary>{title}<ChevronDown size={16}/></summary>
+              <div>{links.map(([text, url]) => <a href={path(url)} aria-current={current === url ? "page" : undefined}>{text}</a>)}</div>
+            </details>
+          ))}
+          <a href={path("/resources")} aria-current={current === "/resources" ? "page" : undefined}>Resources</a>
+          <a href={path("/contact")} aria-current={current === "/contact" ? "page" : undefined}>Contact</a>
+        </nav>
+        <a href={path("/give")} class="cta donate"><Heart size={18}/>Donate</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <div class="wrap">
+        <section>
+          <h2>{SITE.name}</h2>
+          <a href={SITE.mapsUrl}>{SITE.physicalAddress}</a>
+          <p>Mail: {SITE.mailingAddress}</p>
+          <a href={SITE.phoneHref}><Phone size={16}/>{SITE.phone}</a>
+          <a href={`mailto:${SITE.email}`}><Mail size={16}/>{SITE.email}</a>
+        </section>
+        {groups.map(({title, links}) => (
+          <section><h2>{title}</h2>
+            {links.map(([text,url]) => <a href={path(url)}>{text}</a>)}
+            {title === "About us" && <><a href={path("/resources")}>Resources</a><a href={path("/contact")}>Contact</a><a href={path("/pay-a-fee")}>Pay a fee</a></>}
+          </section>
+        ))}
+      </div>
+      <div class="wrap bottom">
+        <p>© {new Date().getFullYear()} {SITE.name}</p>
+        <a href={SITE.links.facebook}>Facebook</a><a href={SITE.links.instagram}>Instagram</a>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>(".toggle")!;
+      const nav = document.querySelector<HTMLElement>("#navigation")!;
+      function closeMenus() {
+        nav.querySelectorAll("details").forEach(menu => menu.open = false);
+        toggle.setAttribute("aria-expanded", "false");
+      }
+      toggle.addEventListener("click", () => {
+        if (toggle.getAttribute("aria-expanded") === "true") closeMenus();
+        else toggle.setAttribute("aria-expanded", "true");
+      });
+      function outside(event: Event) {
+        if (!(event.target instanceof Element)) return;
+        if (!event.target.closest("#navigation, .toggle")) closeMenus();
+        else if (!event.target.closest("details")) nav.querySelectorAll("details").forEach(menu => menu.open = false);
+      }
+      document.addEventListener("click", outside);
+      document.addEventListener("focusin", outside);
+      document.addEventListener("keydown", e => {
+        if (e.key !== "Escape") return;
+        const open = nav.querySelector("details[open]");
+        if (open) {
+          open.removeAttribute("open");
+          open.querySelector("summary")?.focus();
+        } else if (toggle.getAttribute("aria-expanded") === "true") {
+          closeMenus();
+          toggle.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

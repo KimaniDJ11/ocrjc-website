@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { path } from "../../lib/path";
+import { PROGRAMS } from "../../data/programs";
+import { SITE } from "../../data/site";
+import { Search } from "@lucide/astro";
+---
+
+<BaseLayout title="Programs" description="Explore all restorative justice, court diversion, pretrial, youth, reentry, victim, and safe driver programs at OCRJC.">
+  <section class="bg-ocrjc-teal-light/70 border-b border-slate-200 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-bold uppercase tracking-wider text-ocrjc-teal">OCRJC Programs</p>
+      <h1 class="text-4xl font-extrabold text-ocrjc-charcoal mt-2">
+        Find your program
+      </h1>
+      <p class="text-ocrjc-muted mt-3 max-w-2xl text-lg">
+        Look for the name on your letter or search by topic. Not sure where to start? Call{" "}
+        <a href={SITE.phoneHref} class="text-ocrjc-teal font-semibold hover:underline">{SITE.phone}</a>.
+      </p>
+      <div id="finder" hidden class="max-w-xl mt-6">
+        <label class="flex gap-3 items-center bg-white px-5 rounded-full border border-ocrjc-teal py-3">
+          <Search size={21} />
+          <input type="search" class="min-w-0 w-full" aria-label="Search programs by name or topic" placeholder="Try YSASP, housing or Safe Driver" />
+        </label>
+        <p role="status" class="mt-3"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid md:grid-cols-2 gap-5">
+    {PROGRAMS.map((p) => (
+      <article data-search={[p.title, p.summary, p.category, ...p.highlights, ...p.details].join(" ")}
+        class="rounded-2xl border border-slate-200 bg-white">
+        <div class="h-full p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-md bg-ocrjc-teal-light text-ocrjc-teal-dark text-xs font-semibold">
+              {p.category}
+            </span>
+            <h2 class="text-2xl font-bold text-ocrjc-charcoal mt-2"><a class="hover:underline" href={path(`/programs/${p.slug}`)}>{p.title}</a></h2>
+            <p class="text-ocrjc-muted mt-2 leading-relaxed">{p.summary}</p>
+            <div class="mt-4 grid sm:grid-cols-2 gap-3 text-xs bg-ocrjc-sand p-4 rounded-xl border border-slate-200/70">
+              <div>
+                <span class="font-bold text-ocrjc-charcoal block">Getting started</span>
+                <span class="text-ocrjc-muted">{p.whoRefers}</span>
+              </div>
+              <div>
+                <span class="font-bold text-ocrjc-charcoal block">Access</span>
+                <span class="text-ocrjc-muted">{p.feeNote}</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={path(`/programs/${p.slug}`)}
+              aria-label={`Read full details: ${p.title}`}
+              class="px-5 py-2.5 rounded-xl bg-ocrjc-teal hover:bg-ocrjc-teal-dark text-white text-sm font-semibold transition-colors"
+            >
+              Read Full Details →
+            </a>
+            {p.ctaUrl && p.ctaLabel && (
+              <a
+                href={path(p.ctaUrl!)}
+                target={p.ctaExternal ? "_blank" : undefined}
+                rel={p.ctaExternal ? "noopener noreferrer" : undefined}
+                class="px-5 py-2.5 rounded-xl bg-ocrjc-orange hover:bg-ocrjc-orange-dark text-white text-sm font-semibold transition-colors"
+              >
+                {p.ctaLabel} {p.ctaExternal ? "↗" : ""}
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+  <script>
+    const finder = document.querySelector<HTMLElement>("#finder")!;
+    const input = finder.querySelector("input")!;
+    const status = finder.querySelector("p")!;
+    const programs = document.querySelectorAll<HTMLElement>("[data-search]");
+    const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+    function filterPrograms() {
+      const terms = input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+      let count = 0;
+      programs.forEach(program => {
+        const text = normalize(program.dataset.search!);
+        program.hidden = !terms.every(word => text.includes(word));
+        if (!program.hidden) count++;
+      });
+      status.textContent = !terms.length ? "" : count
+        ? `${count} matching program${count === 1 ? "" : "s"}`
+        : "No match. Try another word, clear the search or call our office.";
+    }
+    finder.hidden = false;
+    input.addEventListener("input", filterPrograms);
+    window.addEventListener("pageshow", filterPrograms);
+  </script>
+</BaseLayout>

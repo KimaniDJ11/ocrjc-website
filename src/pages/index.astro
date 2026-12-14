@@ -1,0 +1,130 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { path } from "../lib/path";
+import { SITE } from "../data/site";
+import archive from "../data/archive.json";
+import { ArrowRight, ArrowUpRight, CarFront, HeartHandshake, ClipboardList, UsersRound, MapPin, MessagesSquare } from "@lucide/astro";
+
+const paths = [
+  { icon: ClipboardList, title: "I’ve been referred", text: "Find your program and learn what happens next.", href: "/programs" },
+  { icon: HeartHandshake, title: "I’ve been harmed", text: "Explore your options for support, on your terms.", href: "/programs/victim-services" },
+  { icon: CarFront, title: "I need driving help", text: "Sign up for Safe Driver or get help with a suspended license.", href: "/programs/safe-driver" },
+  { icon: UsersRound, title: "I want to volunteer", text: "Join a restorative panel or a circle of support.", href: "/volunteer" },
+];
+---
+<BaseLayout title="Restorative justice in Orange County, Vermont" description="Find help after a court referral, support after harm, Safe Driver registration, and ways to volunteer in Orange County, Vermont.">
+  <section class="hero">
+    <img class="valley" src={path("/images/valley.webp")} width="2000" height="1220" fetchpriority="high" alt="" />
+    <div class="wrap">
+      <p class="eyebrow"><MapPin size={18} strokeWidth={2.3}/>Orange County, Vermont</p>
+      <h1>Restorative justice,<br/><em>rooted in community.</em></h1>
+      <p class="intro">We bring people together to repair harm, take responsibility, and find a way forward after crime or conflict.</p>
+      <div class="actions">
+        <a href={path("/programs")} class="cta">Explore programs <ArrowRight size={20} /></a>
+        <a href={path("/contact")} class="cta outline"><MessagesSquare size={20}/>Contact us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap help" aria-labelledby="help">
+    <h2 id="help">How can we help?</h2>
+    <div class="paths">
+      {paths.map(({icon: Icon, title, text, href}) => (
+        <a href={path(href)}>
+          <div><Icon size={38} strokeWidth={1.65}/><ArrowUpRight size={23}/></div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </a>
+      ))}
+    </div>
+    <p class="unsure">Not sure where to start? Call our Chelsea office at <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
+  </section>
+  <section class="story">
+    <div class="wrap">
+      <img src={path("/images/community-volunteer.jpg")} alt="Community members sitting in a circle during a restorative justice gathering" loading="lazy" />
+      <div>
+        <p class="eyebrow">Our work since 1981</p>
+        <h2>What does restorative justice look like?</h2>
+        <p>It starts with listening. Who was hurt? What do they need? What can the person responsible do to make things right?</p>
+        <p>At the Orange County Restorative Justice Center, trained neighbors and staff help people work through these questions. Repair might mean repaying a loss, writing an apology, or agreeing on steps to prevent harm from happening again.</p>
+        <div class="flex flex-wrap gap-5 items-center">
+          <a class="cta" href={path("/about")}>About OCRJC <ArrowRight size={19}/></a>
+          {archive.filter(item => item.title.endsWith("Annual Report")).slice(0, 1).map(item => (
+            <a class="font-semibold underline text-ocrjc-teal" href={path(item.href)}>{item.title} (PDF)</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {position:relative;isolation:isolate;background:#fbf8ef;overflow:hidden}
+  .valley {position:absolute;right:0;bottom:0;width:66%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 18%)}
+  .hero .wrap {padding-block:clamp(68px,6vw,110px) clamp(78px,7vw,132px)}
+  .eyebrow {display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:750;letter-spacing:.145em;text-transform:uppercase;color:#156765}
+  h1 {font-weight:530;font-size:clamp(3.45rem,5vw,5rem);line-height:1.035;letter-spacing:-.054em;margin:22px 0 25px;color:#123f41}
+  em {color:#167270;font-weight:480}
+  .intro {max-width:min(38vw,530px);font-size:clamp(1.12rem,1.45vw,1.32rem);line-height:1.58;color:#344d4c}
+  .actions {display:flex;gap:16px;margin-top:32px;flex-wrap:wrap}
+  .actions .outline {background:#fbf8efed}
+  .actions .outline:hover {background:#e0f1e9}
+  .help {padding-block:52px 66px}
+  h2 {font-size:clamp(2.1rem,3.2vw,3.25rem);font-weight:560;letter-spacing:-.043em}
+  .help h2 {text-align:center;margin-bottom:32px}
+  .paths {display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .paths a {display:block;padding:clamp(20px,1.95vw,32px);background:var(--paper);border-radius:20px;transition:transform .2s}
+  .paths a:hover {transform:translateY(-5px)}
+  .paths a:hover h3 {text-decoration:underline}
+  .paths a:nth-child(1) {--paper:#e6f3ee;--ink:#176d60}
+  .paths a:nth-child(2) {--paper:#fdf0dd;--ink:#ad5523}
+  .paths a:nth-child(3) {--paper:#e6f1f7;--ink:#306a87}
+  .paths a:nth-child(4) {--paper:#f0f2e1;--ink:#547238}
+  .paths a div {display:flex;justify-content:space-between;color:var(--ink)}
+  h3 {font-size:clamp(1.33rem,1.7vw,1.7rem);font-weight:620;margin:24px 0 10px}
+  .paths p,.unsure,.story p:not(.eyebrow) {line-height:1.6;color:#374f4d}
+  .unsure {text-align:center;margin-top:30px;font-size:1.07rem}
+  .unsure a {color:#155e5c;font-weight:700;text-decoration:underline}
+  .story {background:#faf8f1;padding:80px 0}
+  .story .wrap {display:grid;grid-template-columns: .9fr 1fr;gap:8%;align-items:center}
+  .story img {width:100%;border-radius:46% 46% 16px 16px;aspect-ratio:1.2;object-fit:cover}
+  .story h2,.story p {margin-bottom:20px}
+  .story p:not(.eyebrow) {font-size:1.1rem}
+  @media(max-width:1130px) {
+    .paths {gap:12px}
+    .valley {width:64%}
+    .hero .wrap {padding-block:64px 72px}
+  }
+  @media(max-width:980px) {
+    h1 {font-size:5.5vw}
+    .intro {max-width:43vw}
+    .valley {width:69%;right:-8%;mask-image:linear-gradient(90deg,transparent,#000 30%)}
+    .paths {grid-template-columns:repeat(2,1fr)}
+    .actions {gap:10px}
+    .actions .cta {padding:10px 18px;gap:8px;font-size:.94rem}
+    .story .wrap {gap:5%}
+  }
+  @media(max-width:760px) {
+    .hero .wrap {padding-block:42px 0}
+    .hero {padding-bottom:73vw;text-align:center}
+    .valley {height:78vw;width:128%;max-width:none;right:0;mask-image:linear-gradient(transparent,#000 24%);object-fit:cover}
+    h1 {font-size:clamp(2rem,9.2vw,3.75rem);margin:16px 0 18px}
+    .eyebrow {font-size:.74rem;justify-content:center}
+    .intro {max-width:470px;margin:auto;font-size:1.06rem;line-height:1.5}
+    .actions {justify-content:center;margin-top:24px}
+    .actions .cta {min-height:46px;padding:10px clamp(10px,3.6vw,18px);font-size:clamp(.8rem,3.6vw,1rem)}
+    .help {padding-block:36px}
+    .help h2 {margin-bottom:24px}
+    .story {padding-block:45px}
+    .story .wrap {grid-template-columns:1fr;gap:30px;max-width:500px}
+    .story .eyebrow {justify-content:start}
+  }
+  @media(max-width:520px) {
+    .paths {grid-template-columns:1fr}
+    .paths a {position:relative;padding:20px 42px 20px 68px;border-radius:15px}
+    .paths a div {position:absolute;left:17px;right:15px;top:20px}
+    .paths a div :global(svg:first-child) {width:33px}
+    h3 {margin:0 0 6px}
+    .paths p {font-size:.95rem;line-height:1.45}
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { path } from "../lib/path";
+import { SITE } from "../data/site";
+---
+
+<BaseLayout title="About Us" description={SITE.mission}>
+  <section class="bg-ocrjc-teal-light/70 border-b border-slate-200 py-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-bold uppercase tracking-wider text-ocrjc-teal">About OCRJC</p>
+      <h1 class="text-4xl font-extrabold text-ocrjc-charcoal mt-2">
+        Four Decades of Restorative Justice in Orange County
+      </h1>
+      <p class="text-ocrjc-muted mt-3 text-lg">
+        Incorporated in 1981, the Orange County Restorative Justice Center is a 501(c)(3) nonprofit
+        working alongside neighbors, courts, schools, and community partners.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+    <div class="grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7 space-y-5">
+        <div>
+          <h2 class="text-2xl font-bold text-ocrjc-charcoal">Our Mission</h2>
+          <p class="text-ocrjc-muted mt-2 leading-relaxed">{SITE.mission}</p>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-ocrjc-charcoal">Our Vision</h2>
+          <p class="text-ocrjc-muted mt-2 leading-relaxed">{SITE.vision}</p>
+        </div>
+      </div>
+      <div class="md:col-span-5">
+        <img
+          src={path("/images/about-mission.jpg")}
+          alt="OCRJC Mission and Values"
+          class="rounded-2xl shadow-md w-full h-64 object-cover"
+        />
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-ocrjc-sand border border-slate-200 p-8">
+      <h2 class="text-2xl font-bold text-ocrjc-charcoal">Our Core Restorative Principles</h2>
+      <div class="grid sm:grid-cols-3 gap-6 mt-5">
+        <div>
+          <h3 class="font-bold text-ocrjc-teal-dark">1. Harmed Parties Come First</h3>
+          <p class="text-sm text-ocrjc-muted mt-1.5 leading-relaxed">
+            Crime harms real people and relationships. Victims and impacted neighbors deserve a
+            voluntary, empowered voice in how harm is repaired.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-bold text-ocrjc-teal-dark">2. Meaningful Accountability</h3>
+          <p class="text-sm text-ocrjc-muted mt-1.5 leading-relaxed">
+            True accountability means understanding the impact of our choices and taking active,
+            supported steps to make things right.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-bold text-ocrjc-teal-dark">3. Community Solutions</h3>
+          <p class="text-sm text-ocrjc-muted mt-1.5 leading-relaxed">
+            Trained Orange County volunteers, local service providers, and community partnerships
+            build safer neighborhoods than punishment alone.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-ocrjc-teal/20 bg-ocrjc-teal-light/40 p-8">
+      <h2 class="text-2xl font-bold text-ocrjc-charcoal">Commitment to Racial Justice & Equity</h2>
+      <p class="text-ocrjc-muted mt-3 leading-relaxed">
+        OCRJC has adopted the goals of the Vermont Restorative Justice Programs' Position on Racial
+        Justice, including ongoing anti-racism training and continuous review of our policies and
+        practices so we work in ways that are inclusive, equitable, and respect the dignity of all.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a
+          href={SITE.links.racialJusticeStatement}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2 rounded-lg bg-ocrjc-teal text-white text-sm font-semibold hover:bg-ocrjc-teal-dark transition-colors"
+        >
+          Read Position on Racial Justice ↗
+        </a>
+        <a
+          href={path("/team")}
+          class="px-4 py-2 rounded-lg bg-white border border-slate-300 text-ocrjc-charcoal text-sm font-semibold hover:bg-slate-50 transition-colors"
+        >
+          Meet Our Team →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
